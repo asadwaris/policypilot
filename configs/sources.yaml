@@ -1,0 +1,49 @@
+# Official sources for PolicyPilot.
+# `expected` counts are used as data-quality checks after parsing.
+# EUR-Lex texts: (c) European Union, https://eur-lex.europa.eu
+# PDPL texts: Saudi Data & AI Authority (SDAIA), https://sdaia.gov.sa
+
+sources:
+  - id: gdpr_en
+    law: gdpr
+    lang: en
+    format: eurlex_html
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+    expected: { article: 99, recital: 173 }
+
+  - id: gdpr_de
+    law: gdpr
+    lang: de
+    format: eurlex_html
+    url: https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679
+    expected: { article: 99, recital: 173 }
+
+  - id: ai_act_en
+    law: ai_act
+    lang: en
+    format: eurlex_html
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689
+    expected: { article: 113, recital: 180, annex: 13 }
+
+  - id: ai_act_de
+    law: ai_act
+    lang: de
+    format: eurlex_html
+    url: https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1689
+    expected: { article: 113, recital: 180, annex: 13 }
+
+  - id: pdpl_en
+    law: pdpl
+    lang: en
+    format: pdf
+    url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+    expected: { article: 43 }
+
+  # Arabic original: download manually from sdaia.gov.sa and save as data/raw/pdpl_ar.pdf
+  # (Arabic parser is planned for Day 2.)
+  - id: pdpl_ar
+    law: pdpl
+    lang: ar
+    format: pdf
+    url: null
+    expected: { article: 43 }
